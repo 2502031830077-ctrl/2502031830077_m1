@@ -7,45 +7,87 @@
   <title>Rajan Parmar — Backend Developer</title>
   <meta name="description"
     content="Rajan Parmar — Computer Science student & backend developer skilled in PHP, MySQL, JavaScript.">
+  <meta name="author" content="Rajan Parmar">
+  <meta property="og:title" content="Rajan Parmar — Backend Developer">
+  <meta property="og:description"
+    content="Computer Science student & backend developer skilled in PHP, MySQL, and JavaScript. Open to internships and junior roles.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1419'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%23E8A33D'%3ERP%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
+  <meta name="theme-color" content="#090B10">
+  <script>
+    /* Set theme before first paint to avoid flash */
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- noise / grain overlay -->
-  <div class="grain"></div>
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- ============ TOP NAV (file tabs) ============ -->
+  <!-- Ambient background grid, glow & subtle grain -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ TOP NAV ============ -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
+      <a href="#about" class="brand" aria-label="Rajan Parmar Home">
         <span class="brand-bracket">&lt;</span>RP<span class="brand-bracket">/&gt;</span>
-      </div>
-      <nav class="tabs" id="tabs">
+      </a>
+      <nav class="tabs" id="tabs" aria-label="Primary navigation">
         <a href="#about" class="tab active" data-target="about">About</a>
         <a href="#skills" class="tab" data-target="skills">Skills</a>
         <a href="#experience" class="tab" data-target="experience">Experience</a>
         <a href="#projects" class="tab" data-target="projects">Projects</a>
         <a href="#contact" class="tab" data-target="contact">Contact</a>
       </nav>
-      <a class="resume-btn" href="#contact">
-        Hire me
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"
+          title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a class="resume-btn" href="Rajan_Parmar_Resume.pdf" target="_blank" rel="noopener" data-open-resume>
+          <span>Hire me</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <nav class="mobile-tabs" id="mobileTabs">
+    <nav class="mobile-tabs" id="mobileTabs" aria-label="Mobile navigation">
       <a href="#about" class="tab" data-target="about">About</a>
       <a href="#skills" class="tab" data-target="skills">Skills</a>
       <a href="#experience" class="tab" data-target="experience">Experience</a>
       <a href="#projects" class="tab" data-target="projects">Projects</a>
       <a href="#contact" class="tab" data-target="contact">Contact</a>
+      <a href="Rajan_Parmar_Resume.pdf" class="tab tab-highlight" target="_blank" rel="noopener" data-open-resume>Hire me (View Resume)</a>
     </nav>
   </header>
 
@@ -55,7 +97,11 @@
     <section class="hero" id="about">
       <div class="hero-inner">
         <div class="hero-text">
-          <h1>Rajan Parmar<span class="cursor">_</span></h1>
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to internships &amp; junior backend roles</span>
+          </div>
+          <h1><span class="hero-name-grad" id="heroName">Rajan Parmar</span><span class="cursor" aria-hidden="true">_</span></h1>
           <p class="hero-role">Backend developer in training — <span class="accent">PHP</span>, <span
               class="accent">MySQL</span> &amp; clean, working code.</p>
           <p class="hero-desc">
@@ -65,31 +111,63 @@
           </p>
           <div class="hero-cta">
             <a href="#projects" class="btn btn-primary">View my projects</a>
+            <a href="Rajan_Parmar_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost" data-open-resume>
+              View Resume
+            </a>
             <a href="#contact" class="btn btn-ghost">Get in touch</a>
           </div>
           <div class="hero-meta">
             <span>📍 Ahmedabad, Gujarat</span>
-            <span class="dot">•</span>
+            <span class="dot" aria-hidden="true">•</span>
             <span>🎓 B.Tech CSE, Silver Oak University</span>
           </div>
         </div>
 
-        <div class="hero-terminal" aria-hidden="false">
+        <div class="hero-terminal">
           <div class="terminal-card">
             <div class="terminal-titlebar">
-              <span class="tdot red"></span><span class="tdot yellow"></span><span class="tdot green"></span>
-              <span class="terminal-filename">whoami.sh</span>
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="tdot red"></span>
+                <span class="tdot yellow"></span>
+                <span class="tdot green"></span>
+              </div>
+              <span class="terminal-filename">rajan@dev: ~/portfolio</span>
+              <div class="terminal-tabs" role="tablist" aria-label="Terminal commands">
+                <button type="button" class="term-tab active" data-cmd="whoami" role="tab" aria-selected="true">whoami</button>
+                <button type="button" class="term-tab" data-cmd="stack" role="tab" aria-selected="false">stack</button>
+                <button type="button" class="term-tab" data-cmd="hire" role="tab" aria-selected="false">hire</button>
+              </div>
             </div>
-            <pre class="terminal-body"><code><span class="t-prompt">rajan@dev</span><span class="t-sep">:~$</span> whoami
+            <pre class="terminal-body" id="terminalBody"><code><span class="t-prompt">rajan@dev</span><span class="t-sep">:~$</span> whoami
 
 <span class="t-key">name</span>      <span class="t-str">"Parmar Rajan"</span>
 <span class="t-key">role</span>      <span class="t-str">"Backend Developer (Trainee)"</span>
 <span class="t-key">stack</span>     [<span class="t-str">"PHP"</span>, <span class="t-str">"MySQL"</span>, <span class="t-str">"JavaScript"</span>]
-<span class="t-key">status</span>    <span class="t-str">"open to internships & junior roles"</span>
+<span class="t-key">status</span>    <span class="t-str">"open to internships &amp; junior roles"</span>
 <span class="t-key">learning</span>  <span class="t-bool">true</span>
 
 <span class="t-prompt">rajan@dev</span><span class="t-sep">:~$</span> <span class="t-blink">_</span></code></pre>
           </div>
+        </div>
+      </div>
+
+      <!-- Quick Highlights Strip -->
+      <div class="hero-stats" aria-label="Portfolio highlights">
+        <div class="stat-pill">
+          <span class="stat-value">5+</span>
+          <span class="stat-label">Projects Built</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">PHP · MySQL</span>
+          <span class="stat-label">Core Backend Stack</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">Internship</span>
+          <span class="stat-label">Backend Experience</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">2028</span>
+          <span class="stat-label">B.Tech CSE Grad</span>
         </div>
       </div>
     </section>
@@ -97,6 +175,7 @@
     <!-- ============ SKILLS ============ -->
     <section class="section" id="skills">
       <div class="section-head">
+        <p class="eyebrow">// 01. TECH STACK</p>
         <h2>What I work with</h2>
         <p class="section-sub">Tools and languages I've used in coursework, training, and personal projects.</p>
       </div>
@@ -168,6 +247,7 @@
     <!-- ============ EXPERIENCE ============ -->
     <section class="section" id="experience">
       <div class="section-head">
+        <p class="eyebrow">// 02. JOURNEY</p>
         <h2>Experience</h2>
         <p class="section-sub">Training and internship work that shaped how I write code.</p>
       </div>
@@ -230,14 +310,27 @@
 
     <!-- ============ PROJECTS ============ -->
     <section class="section" id="projects">
-      <div class="section-head">
-        <h2>Things I've built</h2>
-        <p class="section-sub">A few projects where I practiced backend logic, database design, and UI together.</p>
+      <div class="section-head section-head-row">
+        <div>
+          <p class="eyebrow">// 03. WORK</p>
+          <h2>Things I've built</h2>
+          <p class="section-sub">A few projects where I practiced backend logic, database design, and UI together.</p>
+        </div>
+        <div class="project-filters" role="group" aria-label="Filter projects by technology">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="php">PHP / MySQL</button>
+          <button type="button" class="filter-btn" data-filter="js">JavaScript</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI / ML</button>
+        </div>
       </div>
 
       <div class="projects-grid">
 
-        <article class="project-card">
+        <article class="project-card" data-category="php">
+          <div class="project-banner banner-amber">
+            <span class="project-num">01</span>
+            <span class="project-banner-icon" aria-hidden="true">⌘</span>
+          </div>
           <div class="project-card-top">
             <span class="project-tag-main">PHP · MySQL</span>
             <span class="project-status">Full-stack</span>
@@ -252,12 +345,16 @@
             <span class="chip chip-sm">XAMPP</span>
           </div>
           <div class="project-links">
-            <a href="http://freshtable.infinityfreeapp.com/CCMSProject/user/index.php" target="_blank" rel="noopener"
+            <a href="CCMSProject/user/index.php" target="_blank" rel="noopener"
               class="project-link-btn">Live Demo ↗</a>
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="js">
+          <div class="project-banner banner-teal">
+            <span class="project-num">02</span>
+            <span class="project-banner-icon" aria-hidden="true">◈</span>
+          </div>
           <div class="project-card-top">
             <span class="project-tag-main">Frontend · DB</span>
             <span class="project-status">E-commerce</span>
@@ -271,11 +368,15 @@
             <span class="chip chip-sm">JavaScript</span>
           </div>
           <div class="project-links">
-            <a href="shopsphere/index.html" target="_blank" rel="noopener" class="project-link-btn">Live Demo ↗</a>
+            <a href="ShopSphere/index.html" target="_blank" rel="noopener" class="project-link-btn">Live Demo ↗</a>
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="js">
+          <div class="project-banner banner-indigo">
+            <span class="project-num">03</span>
+            <span class="project-banner-icon" aria-hidden="true">✓</span>
+          </div>
           <div class="project-card-top">
             <span class="project-tag-main">JavaScript</span>
             <span class="project-status">Productivity</span>
@@ -287,28 +388,15 @@
             <span class="chip chip-sm">JavaScript</span>
           </div>
           <div class="project-links">
-            <a href="taskflow/index.html" target="_blank" rel="noopener" class="project-link-btn">Live Demo ↗</a>
+            <a href="Taskflow/index.html" target="_blank" rel="noopener" class="project-link-btn">Live Demo ↗</a>
           </div>
         </article>
 
-        <article class="project-card">
-          <div class="project-card-top">
-            <span class="project-tag-main">AI · Computer Vision</span>
-            <span class="project-status">Under Work</span>
+        <article class="project-card" data-category="php">
+          <div class="project-banner banner-emerald">
+            <span class="project-num">04</span>
+            <span class="project-banner-icon" aria-hidden="true">✦</span>
           </div>
-          <h3>AI-Based Road Damage Detection &amp; Repair Prioritization</h3>
-          <p class="project-desc">Developing a system to detect road damage and prioritize repairs using AI-based
-            analysis.</p>
-          <div class="chip-row">
-            <span class="chip chip-sm">Python</span>
-            <span class="chip chip-sm">AI/ML</span>
-          </div>
-          <div class="project-links">
-            <span class="project-link-btn">Coming Soon</span>
-          </div>
-        </article>
-
-        <article class="project-card">
           <div class="project-card-top">
             <span class="project-tag-main">PHP · MySQL</span>
             <span class="project-status">Full-stack</span>
@@ -323,8 +411,29 @@
             <span class="chip chip-sm">XAMPP</span>
           </div>
           <div class="project-links">
-            <a href="http://freshtable.infinityfreeapp.com/FreshTable/index.php" target="_blank" rel="noopener"
+            <a href="FreshTable/index.php" target="_blank" rel="noopener"
               class="project-link-btn">Live Demo ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="ai">
+          <div class="project-banner banner-purple">
+            <span class="project-num">05</span>
+            <span class="project-banner-icon" aria-hidden="true">◎</span>
+          </div>
+          <div class="project-card-top">
+            <span class="project-tag-main">AI · Computer Vision</span>
+            <span class="project-status">Under Work</span>
+          </div>
+          <h3>AI-Based Road Damage Detection &amp; Repair Prioritization</h3>
+          <p class="project-desc">Developing a system to detect road damage and prioritize repairs using AI-based
+            analysis.</p>
+          <div class="chip-row">
+            <span class="chip chip-sm">Python</span>
+            <span class="chip chip-sm">AI/ML</span>
+          </div>
+          <div class="project-links">
+            <span class="project-link-soon">Coming Soon</span>
           </div>
         </article>
 
@@ -334,6 +443,7 @@
     <!-- ============ STRENGTHS ============ -->
     <section class="section section-strengths">
       <div class="section-head">
+        <p class="eyebrow">// 04. MINDSET</p>
         <h2>How I work</h2>
       </div>
       <div class="strengths-grid">
@@ -360,6 +470,7 @@
     <section class="section" id="contact">
       <div class="contact-card">
         <div class="contact-left">
+          <p class="eyebrow">// 05. CONTACT</p>
           <h2>Let's build something.</h2>
           <p class="contact-desc">
             I'm looking for internship or junior backend developer roles where I can
@@ -367,10 +478,16 @@
             you're hiring for — let's talk.
           </p>
           <div class="contact-links">
-            <a href="mailto:rajanparmar609@gmail.com" class="contact-link">
-              <span class="contact-link-label">Email</span>
-              <span class="contact-link-value">rajanparmar609@gmail.com</span>
-            </a>
+            <div class="contact-link-group">
+              <a href="mailto:rajanparmar609@gmail.com" class="contact-link">
+                <span class="contact-link-label">Email</span>
+                <span class="contact-link-value">rajanparmar609@gmail.com</span>
+              </a>
+              <button type="button" class="copy-btn" id="copyEmailBtn" data-copy="rajanparmar609@gmail.com"
+                title="Copy email address" aria-label="Copy email address">
+                Copy
+              </button>
+            </div>
             <a href="tel:+919313874256" class="contact-link">
               <span class="contact-link-label">Phone</span>
               <span class="contact-link-value">+91 93138 74256</span>
@@ -379,6 +496,10 @@
               class="contact-link">
               <span class="contact-link-label">LinkedIn</span>
               <span class="contact-link-value">/in/rajan-parmar</span>
+            </a>
+            <a href="Rajan_Parmar_Resume.pdf" target="_blank" rel="noopener" class="contact-link" data-open-resume>
+              <span class="contact-link-label">Resume</span>
+              <span class="contact-link-value">View / Download PDF ↓</span>
             </a>
           </div>
         </div>
@@ -398,7 +519,7 @@
             <textarea name="message" rows="4" placeholder="Tell me about the role..." required></textarea>
           </label>
           <button type="submit" class="btn btn-primary btn-full">Send message</button>
-          <p class="form-note" id="formNote"></p>
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -409,6 +530,40 @@
     <p>© <span id="year"></span> Parmar Rajan — built from scratch with HTML, CSS &amp; JavaScript.</p>
     <a href="#about" class="back-top">Back to top ↑</a>
   </footer>
+
+  <!-- ============ RESUME / HIRE ME MODAL ============ -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow">Rajan_Parmar_Resume.pdf</p>
+          <h2 id="resumeModalTitle">Resume — Rajan Parmar</h2>
+        </div>
+        <div class="modal-actions">
+          <a href="Rajan_Parmar_Resume.pdf" download="Rajan_Parmar_Resume.pdf" class="btn btn-primary btn-sm">
+            Download PDF ↓
+          </a>
+          <a href="Rajan_Parmar_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+            Open Tab ↗
+          </a>
+          <button type="button" class="modal-close" id="closeResumeModal" aria-label="Close resume preview">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="resumeFrame" title="Rajan Parmar Resume PDF" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top button -->
+  <button type="button" class="fab-top" id="fabTop" aria-label="Scroll back to top" title="Back to top">
+    ↑
+  </button>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
