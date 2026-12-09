@@ -142,3 +142,55 @@ require 'includes/header.php';
 </main>
 
 <?php require 'includes/footer.php'; ?>
+<style>
+.cart-table { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+.cart-line {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    background: var(--surface);
+    border-radius: 8px;
+}
+.cart-line-info h3 { margin-bottom: 0.25rem; }
+.cart-line-price { color: var(--text-dim); }
+.cart-line-qty { display: flex; gap: 0.5rem; align-items: center; }
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+.qty-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.qty-val { font-weight: 500; }
+.cart-line-total { font-weight: 600; color: var(--accent); }
+.remove-link {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+}
+.cart-summary {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+.cart-summary-row {
+    display: flex; justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+.cart-summary-total { font-size: 1.25rem; font-weight: 700; }
+.cart-summary-note { color: var(--text-dim); font-size: 0.85rem; margin-bottom: 1.5rem; }
+.cart-actions { display: flex; flex-direction: column; gap: 1rem; }
+</style>

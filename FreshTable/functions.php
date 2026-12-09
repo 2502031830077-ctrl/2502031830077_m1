@@ -41,5 +41,5 @@ function cart_item_count() {
 
 /** Is the current visitor a logged-in admin? */
 function is_admin_logged_in() {
-    return isset($_SESSION['admin_id']);
+    return isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true;
 }

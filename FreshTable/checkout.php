@@ -150,3 +150,36 @@ require 'includes/header.php';
 </main>
 
 <?php require 'includes/footer.php'; ?>
+<style>
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+.checkout-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.checkout-form span { font-size: 0.85rem; color: var(--text-dim); }
+.checkout-form input, .checkout-form textarea {
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 1rem;
+}
+.checkout-form textarea { resize: vertical; }
+.checkout-summary {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 1.5rem;
+    align-self: start;
+}
+.checkout-summary h3 { margin-bottom: 1rem; }
+.summary-line { display: flex; justify-content: space-between; padding: 0.5rem 0; }
+.summary-total { border-top: 2px solid var(--border); margin-top: 0.5rem; padding-top: 0.5rem; }
+@media (max-width: 860px) {
+    .checkout-layout { grid-template-columns: 1fr; }
+}
+</style>
